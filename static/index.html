@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chamador de Bingo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>BINGO<span class="sub">chamador</span></h1>
+    <div class="topo-dir">
+      <span id="status" class="status" title="Fonte da voz"><i></i><b>verificando voz…</b></span>
+      <button id="btnTela" class="icone" title="Tela cheia (F)">⛶</button>
+      <button id="btnConfig" class="icone" title="Configurações">⚙</button>
+    </div>
+  </header>
+
+  <main class="palco">
+    <section class="painel">
+      <div class="bola-wrap">
+        <div id="bola" class="bola vazia">
+          <div class="face">
+            <span id="bolaLetra" class="letra"></span>
+            <span id="bolaNum" class="num">?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contagem"><b id="qtd">0</b> de <span id="total">75</span> sorteadas</div>
+
+      <div class="ultimas-wrap">
+        <span class="rotulo">Anteriores</span>
+        <div id="ultimas" class="ultimas"></div>
+      </div>
+
+      <div class="controles">
+        <button id="btnSortear" class="primario">Sortear <kbd>espaço</kbd></button>
+        <button id="btnAuto" class="secundario">▶ Automático <kbd>A</kbd></button>
+        <div class="linha">
+          <button id="btnRepetir">↻ Repetir <kbd>R</kbd></button>
+          <button id="btnDesfazer">↶ Desfazer</button>
+        </div>
+        <div class="linha">
+          <button id="btnBingo" class="bingo">BINGO!</button>
+          <button id="btnNovo">Novo jogo</button>
+        </div>
+        <label class="intervalo">
+          Intervalo do automático: <b id="intervaloTxt">6 s</b>
+          <input id="intervalo" type="range" min="2" max="30" step="1" value="6">
+        </label>
+      </div>
+    </section>
+
+    <section class="quadro-wrap">
+      <div id="quadro" class="quadro"></div>
+    </section>
+  </main>
+
+  <dialog id="config">
+    <form method="dialog">
+      <h2>Configurações</h2>
+      <label>Voz
+        <select id="voz"></select>
+      </label>
+      <label>Velocidade da fala: <b id="taxaTxt">normal</b>
+        <input id="taxa" type="range" min="-30" max="30" step="5" value="0">
+      </label>
+      <label>Volume
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="1">
+      </label>
+      <label>Jeito de chamar
+        <select id="estilo">
+          <option value="letra">Com a letra — “Bê… sete”</option>
+          <option value="repetir">Letra + repete os dígitos — “Gê… cinquenta e dois. Cinco, dois”</option>
+          <option value="simples">Só o número — “sete”</option>
+        </select>
+      </label>
+      <label class="check"><input id="apelidos" type="checkbox" checked> Falar apelidos tradicionais (22: dois patinhos na lagoa…)</label>
+      <label>Tipo de bingo <small>(aplica no próximo jogo)</small>
+        <select id="modo">
+          <option value="75">75 bolas (B-I-N-G-O)</option>
+          <option value="90">90 bolas</option>
+        </select>
+      </label>
+      <div class="dlg-acoes">
+        <button type="button" id="btnTestar">🔊 Testar voz</button>
+        <button value="ok" class="primario">Fechar</button>
+      </div>
+      <p class="dica">Atalhos: <kbd>espaço</kbd> sortear · <kbd>A</kbd> automático · <kbd>R</kbd> repetir · <kbd>F</kbd> tela cheia</p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

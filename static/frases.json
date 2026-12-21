@@ -1,0 +1,35 @@
+{
+  "letras": { "B": "Bê", "I": "I", "N": "Ene", "G": "Gê", "O": "Ó" },
+  "apelidos": {
+    "1": "Começou o jogo!",
+    "6": "Meia dúzia!",
+    "9": "Pingo no pé!",
+    "10": "Craque de bola!",
+    "12": "Uma dúzia!",
+    "13": "Deu azar!",
+    "15": "Debutante!",
+    "16": "O leão está solto!",
+    "18": "Maioridade!",
+    "20": "Peru de Natal!",
+    "22": "Dois patinhos na lagoa!",
+    "25": "Natal!",
+    "31": "Preparem os fogos!",
+    "33": "Idade de Cristo!",
+    "44": "Quá, quá, quá!",
+    "45": "Fim do primeiro tempo!",
+    "50": "Bodas de ouro!",
+    "51": "Uma boa ideia!",
+    "55": "Dois cachorros do padre!",
+    "66": "Um tapa atrás da orelha!",
+    "75": "Terminou o jogo!",
+    "77": "Duas machadinhas!",
+    "90": "Fim de jogo!"
+  },
+  "so_no_fim": [75, 90],
+  "frases": {
+    "inicio": "Vamos começar! Boa sorte a todos.",
+    "fim": "Todas as bolas foram sorteadas!",
+    "bingo": "Bingo! Vamos conferir a cartela.",
+    "teste": "Olá! Eu sou a sua chamadora de bingo. Gê... cinquenta e dois."
+  }
+}
