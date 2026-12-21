@@ -180,8 +180,8 @@ function desfazer() {
   desenhar(false);
 }
 
-function novoJogo() {
-  if (E.idx > 0 && !confirm("Começar um novo jogo? As bolas sorteadas serão apagadas.")) return;
+function novoJogo(confirmar = true) {
+  if (confirmar && E.idx > 0 && !confirm("Começar um novo jogo? As bolas sorteadas serão apagadas.")) return;
   pararAuto();
   pararFala();
   E.modo = Number(E.cfg.modoProximo) || 75;
@@ -384,13 +384,13 @@ async function iniciar() {
   $("#btnAuto").onclick = alternarAuto;
   $("#btnRepetir").onclick = () => repetir();
   $("#btnDesfazer").onclick = desfazer;
-  $("#btnNovo").onclick = novoJogo;
+  $("#btnNovo").onclick = () => novoJogo();
   $("#btnBingo").onclick = bingo;
   $("#btnConfig").onclick = () => $("#config").showModal();
   $("#btnTela").onclick = telaCheia;
 
   document.addEventListener("keydown", (e) => {
-    if ($("#config").open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey) return;
     if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
     const k = e.key.toLowerCase();
     if (e.target.tagName === "BUTTON") e.target.blur();
@@ -399,6 +399,33 @@ async function iniciar() {
     else if (k === "r") repetir();
     else if (k === "f") telaCheia();
   });
+
+  perguntarRetomar();
+}
+
+// Ao abrir a página com um jogo salvo pela metade, pergunta se continua ou começa outro
+function perguntarRetomar() {
+  if (E.idx === 0 || E.idx >= E.baralho.length) {
+    if (E.idx > 0) novoJogoSilencioso(); // jogo salvo já tinha terminado
+    return;
+  }
+  const dlg = $("#retomar");
+  const tipo = E.modo === 75 ? "75 bolas" : "90 bolas";
+  $("#retomarTxt").textContent =
+    `Há um jogo salvo de ${tipo} com ${E.idx} de ${E.baralho.length} bolas sorteadas. Quer continuar esse jogo ou começar um novo?`;
+  dlg.onclose = () => { if (dlg.returnValue === "novo") novoJogo(false); };
+  dlg.returnValue = "";
+  dlg.showModal();
+}
+
+// Começa um jogo novo sem falar nada (a página ainda não teve interação para liberar o áudio)
+function novoJogoSilencioso() {
+  E.modo = Number(E.cfg.modoProximo) || 75;
+  E.baralho = embaralhar(E.modo);
+  E.idx = 0;
+  salvar();
+  montarQuadro();
+  desenhar(false);
 }
 
 iniciar();

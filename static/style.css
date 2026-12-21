@@ -196,6 +196,7 @@ select {
 .dlg-acoes { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
 .dlg-acoes .primario { font-size: 1rem; padding: .6em 1.4em; }
 .dica { color: var(--suave); font-size: .8rem; margin: 0; }
+.retomar-txt { margin: 0; line-height: 1.5; }
 
 /* banner de BINGO */
 .banner {
